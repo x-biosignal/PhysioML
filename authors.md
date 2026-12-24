@@ -10,13 +10,13 @@ Source:
 [`DESCRIPTION`](https://github.com/x-biosignal/PhysioML/blob/main/DESCRIPTION)
 
 Matsui Y (2026). *PhysioML: Leakage-Aware Machine Learning for
-Physiological Time Series*. R package version 0.4.4,
+Physiological Time Series*. R package version 0.4.5,
 <https://github.com/x-biosignal/PhysioML>.
 
     @Manual{,
       title = {PhysioML: Leakage-Aware Machine Learning for Physiological Time Series},
       author = {Yusuke Matsui},
       year = {2026},
-      note = {R package version 0.4.4},
+      note = {R package version 0.4.5},
       url = {https://github.com/x-biosignal/PhysioML},
     }

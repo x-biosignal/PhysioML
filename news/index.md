@@ -1,5 +1,13 @@
 # Changelog
 
+## PhysioML 0.4.5
+
+### Compatibility
+
+- Ship the tiny reference checkpoint in gzip format to prevent macOS
+  from identifying its tensor header as a DOS executable. Offline cache
+  entries retain the original weights, revision and SHA-256 checksums.
+
 ## PhysioML 0.4.4
 
 ### Compatibility
