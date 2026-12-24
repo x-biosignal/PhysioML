@@ -1,5 +1,14 @@
 # Changelog
 
+## PhysioML 0.4.4
+
+### Compatibility
+
+- Verify the 22 feature definitions and their order against both
+  Rcatch22 0.2.5 and 1.0.0. Check the recorded backend version before
+  combining features. The two optional raw statistics retain their
+  existing names.
+
 ## PhysioML 0.4.3
 
 - [`fineTune()`](https://x-biosignal.github.io/PhysioML/reference/fineTune.md)

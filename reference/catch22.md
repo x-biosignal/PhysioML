@@ -53,6 +53,13 @@ length within an assay, and contain at least 10 samples. PhysioML does
 not impute, resample, normalize, detrend, or collapse channels before
 calling Rcatch22.
 
+The installed Rcatch22 version determines the 22 feature definitions,
+names and order. Version 1.0.0 changed several definitions. Check
+`feature_provenance` before combining results from different versions.
+The optional raw statistics retain the names `DN_Mean` and
+`DN_Spread_Std`. Undefined features are reported as `NA` with
+diagnostics.
+
 ## References
 
 Lubba CH, Sethi SS, Knaute P, Schultz SR, Fulcher BD, Jones NS (2019).

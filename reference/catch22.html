@@ -9,7 +9,7 @@ every selected case-channel series. Input samples are passed unchanged."></head>
 
     <a class="navbar-brand me-2" href="../index.html">PhysioML</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,6 +106,11 @@ transform provenance and typed diagnostics are stored as attributes.</p>
 interpreted as time x channel x case. Series must be finite, equal length
 within an assay, and contain at least 10 samples. PhysioML does not impute,
 resample, normalize, detrend, or collapse channels before calling Rcatch22.</p>
+<p>The installed Rcatch22 version determines the 22 feature definitions,
+names and order. Version 1.0.0 changed several definitions. Check
+<code>feature_provenance</code> before combining results from different versions.
+The optional raw statistics retain the names <code>DN_Mean</code> and <code>DN_Spread_Std</code>.
+Undefined features are reported as <code>NA</code> with diagnostics.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
