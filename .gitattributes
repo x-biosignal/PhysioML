@@ -1,0 +1,3 @@
+# Preserve the bytes recorded in the reference SHA256 manifests.
+inst/extdata/** -text
+tests/testthat/fixtures/catch22-1.0.0.csv -text
