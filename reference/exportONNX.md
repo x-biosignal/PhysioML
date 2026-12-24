@@ -64,16 +64,13 @@ pe <- PhysioExperiment::PhysioExperiment(
   samplingRate = 100
 )
 path <- tempfile(fileext = ".onnx")
-# \donttest{
+if (FALSE) { # \dontrun{
 # Export needs torch plus the governed torch->ONNX Python bridge.
 train <- peDataset(
   pe, targets = rep(c("a", "b"), 3),
   task = "classification", class_levels = c("a", "b")
 )
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
 fit <- trainModel(train, model = "cnn1d", epochs = 1L)
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
 exportONNX(fit, path)
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
-# }
+} # }
 ```

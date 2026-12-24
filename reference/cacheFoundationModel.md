@@ -65,9 +65,20 @@ Invisibly, path-free cache provenance.
 ## Examples
 
 ``` r
-# \donttest{
-# A first download needs explicit consent, the exact pinned revision, and the
-# expected canonical manifest hash; it also needs a caller-managed Python env.
+# Verify the bundled test model without contacting a remote service.
+cache <- tempfile("physioml-cache")
+dir.create(cache)
+local_model <- cacheFoundationModel(
+  "moment", model_id = "physioml/foundation-tiny",
+  revision = "eba1a9334849d25ba420c25c4157d0743409726b",
+  manifest_sha256 =
+    "702d25944e23a5cf609ba83e2872ed377161949f94f02ec8321f987f9f57f10e",
+  cache_dir = cache, offline = TRUE
+)
+stopifnot(local_model$asset_count == 5L)
+if (FALSE) { # \dontrun{
+# First review the license, configure Python and supply the real manifest hash.
+# Run this step only if you consent to the upstream download.
 cacheFoundationModel(
   model = "moment",
   revision = "411e288267f82cce86296dbe4d6c8bc533cc162f",
@@ -76,8 +87,5 @@ cacheFoundationModel(
   allow_download = TRUE,
   license_accepted = TRUE
 )
-#> Downloading uv...
-#> Done!
-#> Error: the Python module `huggingface_hub` is required in the active environment
-# }
+} # }
 ```

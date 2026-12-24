@@ -90,11 +90,9 @@ pe <- PhysioExperiment::PhysioExperiment(
   colData = S4Vectors::DataFrame(label = c("C3", "C4")),
   samplingRate = 100
 )
-# \donttest{
+if (FALSE) { # \dontrun{
 # The transform needs a caller-managed Python environment with NumPy and aeon.
 fit <- rocket(pe, n_kernels = 50)
-#> Error: the active reticulate Python lacks required module(s): aeon
 dim(fit$features)
-#> Error: object 'fit' not found
-# }
+} # }
 ```

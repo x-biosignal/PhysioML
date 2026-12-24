@@ -80,7 +80,8 @@ pe <- PhysioExperiment::PhysioExperiment(
   samplingRate = 100
 )
 # Building the Dataset itself needs the optional torch backend.
-if (requireNamespace("torch", quietly = TRUE)) {
+if (requireNamespace("torch", quietly = TRUE) &&
+    isTRUE(torch::torch_is_installed())) {
   ds <- peDataset(
     pe,
     targets = rep(c("rest", "task"), 3),
@@ -88,5 +89,4 @@ if (requireNamespace("torch", quietly = TRUE)) {
     class_levels = c("rest", "task")
   )
 }
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
 ```

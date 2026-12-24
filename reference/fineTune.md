@@ -34,7 +34,12 @@ fineTune(
 
 - train, valid:
 
-  Compatible targeted datasets.
+  Compatible targeted datasets. Validation cases must be disjoint from
+  training cases at every stage, including the source fit. Use globally
+  unique case IDs. If subject IDs are supplied, provide them at every
+  stage and hold out entire subjects. Without subject IDs, only cases
+  can be checked. Older fine-tuned models missing earlier training IDs
+  must be refitted before using `valid`.
 
 - strategy:
 
@@ -81,6 +86,7 @@ fineTune(
 ## Value
 
 A fitted `physio_dl_model` with a plain `transfer` record.
+`transfer$prior_training` retains earlier training case and subject IDs.
 
 ## Examples
 
@@ -93,6 +99,7 @@ pe <- PhysioExperiment::PhysioExperiment(
 )
 # Needs the optional torch and luz backends.
 if (requireNamespace("torch", quietly = TRUE) &&
+    isTRUE(torch::torch_is_installed()) &&
     requireNamespace("luz", quietly = TRUE)) {
   train <- peDataset(
     pe, targets = rep(c("a", "b"), 3),
@@ -101,5 +108,4 @@ if (requireNamespace("torch", quietly = TRUE) &&
   fit <- trainModel(train, model = "cnn1d", epochs = 1L)
   tuned <- fineTune(fit, train, strategy = "linear_probe", epochs = 1L)
 }
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
 ```

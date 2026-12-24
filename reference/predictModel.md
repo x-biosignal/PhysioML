@@ -53,6 +53,7 @@ pe <- PhysioExperiment::PhysioExperiment(
 )
 # Needs the optional torch and luz backends.
 if (requireNamespace("torch", quietly = TRUE) &&
+    isTRUE(torch::torch_is_installed()) &&
     requireNamespace("luz", quietly = TRUE)) {
   train <- peDataset(
     pe, targets = rep(c("a", "b"), 3),
@@ -61,5 +62,4 @@ if (requireNamespace("torch", quietly = TRUE) &&
   fit <- trainModel(train, model = "cnn1d", epochs = 1L)
   predictModel(fit, train, type = "class")
 }
-#> Error: the R package `torch` is installed but LibTorch is unavailable; install it explicitly with `torch::install_torch()`
 ```

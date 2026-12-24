@@ -45,9 +45,10 @@ The same identity-preserving output shapes as
 ## Examples
 
 ``` r
-# \donttest{
-# `model` is from importONNX(); `newdata` is a matching peDataset() (CPU ORT).
-onnxPredict(model, newdata, type = "class")
-#> Error: object 'model' not found
-# }
+if (FALSE) { # \dontrun{
+# Continue the exportONNX() example with torch and Python ONNX Runtime.
+model <- importONNX(path)
+# This checks the exported model. Estimate accuracy on held-out cases.
+onnxPredict(model, train, type = "class")
+} # }
 ```

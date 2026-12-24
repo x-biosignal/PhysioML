@@ -25,8 +25,9 @@ withCaseData(x, case_data)
   `trial_id`, `side`, `cycle_id`. All supplied columns must be complete.
   An optional `input_case_index` from a PhysioML transform is accepted
   as unique positive whole numbers; signal selection computes its own
-  indices. The table must cover all input cases exactly, before any case
-  selection.
+  indices. Case, subject and participant IDs must have no leading or
+  trailing whitespace. The table must cover all input cases exactly,
+  before any case selection.
 
 ## Value
 

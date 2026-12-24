@@ -20,7 +20,7 @@ catch22(x, assay_name = NULL, channels = NULL, cases = NULL, catch24 = FALSE)
 - assay_name:
 
   `NULL` for
-  [`PhysioExperiment::defaultAssay()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/defaultAssay.html)
+  [`PhysioExperiment::defaultAssay()`](https://rdrr.io/pkg/PhysioExperiment/man/defaultAssay.html)
   or an exact assay name.
 
 - channels:
@@ -79,34 +79,37 @@ if (requireNamespace("Rcatch22", quietly = TRUE)) {
 #>       case_id input_case_index  channel_id input_channel_index
 #>   <character>        <integer> <character>           <integer>
 #> 1      case_1                1      signal                   1
-#>   DN_HistogramMode_5 DN_HistogramMode_10 CO_f1ecac CO_FirstMin_ac
-#>            <numeric>           <numeric> <numeric>      <numeric>
-#> 1                  0                   0   5.77817             12
-#>   CO_HistogramAMI_even_2_5 CO_trev_1_num MD_hrv_classic_pnn40
-#>                  <numeric>     <numeric>            <numeric>
-#> 1                 0.806405  -6.72862e-18             0.919192
-#>   SB_BinaryStats_mean_longstretch1 SB_TransitionMatrix_3ac_sumdiagcov
-#>                          <numeric>                          <numeric>
-#> 1                               14                          0.0102041
-#>   PD_PeriodicityWang_th0_01 CO_Embed2_Dist_tau_d_expfit_meandiff
-#>                   <numeric>                            <numeric>
-#> 1                        24                               0.7845
-#>   IN_AutoMutualInfoStats_40_gaussian_fmmi FC_LocalSimple_mean1_tauresrat
-#>                                 <numeric>                      <numeric>
-#> 1                                       5                              1
-#>   DN_OutlierInclude_p_001_mdrmd DN_OutlierInclude_n_001_mdrmd
-#>                       <numeric>                     <numeric>
-#> 1                        -0.115                          0.13
-#>   SP_Summaries_welch_rect_area_5_1 SB_BinaryStats_diff_longstretch0
+#>   DN_HistogramMode_5 DN_HistogramMode_10 DN_OutlierInclude_p_001_mdrmd
+#>            <numeric>           <numeric>                     <numeric>
+#> 1       -2.82807e-07        -1.41404e-07                        -0.115
+#>   DN_OutlierInclude_n_001_mdrmd CO_FirstCrossing_acf_1e_pointOfCrossing
+#>                       <numeric>                               <numeric>
+#> 1                          0.13                                 4.77817
+#>   CO_FirstMin_ac SP_Summaries_fft_area_5_1 SP_Summaries_fft_wq_50
+#>        <numeric>                 <numeric>              <numeric>
+#> 1             12                  0.988596               0.245437
+#>   FC_LocalSimple_mean3_stde FC_LocalSimple_mean1_taurat MD_pNN_pnn40
+#>                   <numeric>                   <numeric>    <numeric>
+#> 1                  0.494793                    0.947258     0.919192
+#>   SB_BinaryStats_mean_longstretch1 SB_BinaryStats_diff_longstretch0
 #>                          <numeric>                        <numeric>
-#> 1                         0.988596                               14
-#>   SB_MotifThree_quantile_hh SC_FluctAnal_2_rsrangefit_50_1_logi_prop_r1
-#>                   <numeric>                                   <numeric>
-#> 1                   1.58547                                    0.542857
-#>   SC_FluctAnal_2_dfa_50_1_2_logi_prop_r1 SP_Summaries_welch_rect_centroid
-#>                                <numeric>                        <numeric>
-#> 1                               0.228571                         0.245437
-#>   FC_LocalSimple_mean3_stderr
-#>                     <numeric>
-#> 1                    0.494793
+#> 1                               13                               13
+#>   SB_MotifThree_quantile_hh CO_HistogramAMI_even_5bin_ami2 CO_trev_1_num
+#>                   <numeric>                      <numeric>     <numeric>
+#> 1                   1.59557                        0.71211  -6.72862e-18
+#>   IN_AutoMutualInfoStats_40_gaussian_fmmi
+#>                                 <numeric>
+#> 1                                       6
+#>   SB_TransitionMatrix_quantile_3_ac_sumdiagcov PD_PeriodicityWang_th0_01
+#>                                      <numeric>                 <numeric>
+#> 1                                    0.0381785                        25
+#>   CO_Embed2_Dist_tau_d_expfit_meandiff
+#>                              <numeric>
+#> 1                              12.5478
+#>   SC_FluctAnal_2_rsrangefit_50_1_logi_prop_r1
+#>                                     <numeric>
+#> 1                                    0.542857
+#>   SC_FluctAnal_2_dfa_50_1_2_logi_prop_r1
+#>                                <numeric>
+#> 1                               0.380952
 ```

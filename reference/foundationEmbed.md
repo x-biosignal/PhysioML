@@ -102,7 +102,7 @@ pe <- PhysioExperiment::PhysioExperiment(
   colData = S4Vectors::DataFrame(label = c("C3", "C4"), unit = "uV"),
   samplingRate = 200
 )
-# \donttest{
+if (FALSE) { # \dontrun{
 # Needs a pinned revision, the expected manifest hash, a caller-managed
 # Python env, and (on first use) explicit download consent.
 emb <- foundationEmbed(
@@ -112,6 +112,5 @@ emb <- foundationEmbed(
   manifest_sha256 = strrep("0", 64), # replace with the real manifest hash
   allow_download = TRUE
 )
-#> Error: MOMENT official adapter is not CPU-verified at revision 411e288267f82cce86296dbe4d6c8bc533cc162f; run the recorded provider preflight before enabling it
-# }
+} # }
 ```

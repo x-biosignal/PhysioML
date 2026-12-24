@@ -40,11 +40,31 @@ A persistent `physio_onnx_model`.
 ## Examples
 
 ``` r
-# \donttest{
-# Reads a governed graph plus its canonical JSON model card (ONNX Runtime).
-path <- tempfile(fileext = ".onnx")
-# `path` and paste0(path, ".json") are produced by exportONNX().
-model <- importONNX(path)
-#> Error: ONNX model card must be a readable regular file
-# }
+# Check the bundled graph's size and hash against its model card offline.
+path <- system.file("extdata", "onnx_reference.onnx", package = "PhysioML")
+card <- system.file("extdata", "onnx_reference.json", package = "PhysioML")
+model <- importONNX(path, card, verify = FALSE)
+model$metadata$input_contract
+#> $channel_ids
+#> [1] "C3" "C4"
+#> 
+#> $dtype
+#> [1] "float32"
+#> 
+#> $n_channels
+#> [1] 2
+#> 
+#> $n_time
+#> [1] 32
+#> 
+#> $stride_samples
+#> [1] 32
+#> 
+#> $window_samples
+#> [1] 32
+#> 
+if (FALSE) { # \dontrun{
+# Full graph verification also requires Python onnx and onnxruntime.
+model <- importONNX(path, card)
+} # }
 ```

@@ -1,5 +1,19 @@
 # Changelog
 
+## PhysioML 0.4.3
+
+- [`fineTune()`](https://x-biosignal.github.io/PhysioML/reference/fineTune.md)
+  checks validation cases and subjects against the source fit and all
+  earlier tuning stages. Older fine-tuned models without this history
+  need to be refitted before use with `valid`.
+
+- [`validateSubjectSplit()`](https://x-biosignal.github.io/PhysioML/reference/validateSubjectSplit.md)
+  and
+  [`withCaseData()`](https://x-biosignal.github.io/PhysioML/reference/withCaseData.md)
+  reject padded case, subject and participant IDs so a stray space
+  cannot hide a shared identifier. Already aligned identity tables no
+  longer require a second match and copy.
+
 ## PhysioML 0.4.2
 
 ### Documentation
@@ -13,6 +27,18 @@
   backend is fenced with the reason stated.
 - The README’s quick start runs as written: it attaches the package,
   builds its own inputs, and uses only hard dependencies.
+
+### Earlier changes
+
+- [`withCaseData()`](https://x-biosignal.github.io/PhysioML/reference/withCaseData.md)
+  attaches exact case-to-subject/session/cycle identity to experiments
+  or feature rows. Feature transforms, torch windows and serializable
+  input contracts retain these identifiers.
+- [`validateSubjectSplit()`](https://x-biosignal.github.io/PhysioML/reference/validateSubjectSplit.md)
+  provides a backend-free check for shared cases/subjects. Training and
+  fine-tuning contract checks reject shared subjects or one-sided
+  identity metadata when subject mappings are supplied; legacy
+  unannotated inputs retain case-only checking.
 
 ## PhysioML 0.4.1
 

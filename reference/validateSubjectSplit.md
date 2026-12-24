@@ -17,6 +17,8 @@ validateSubjectSplit(train, valid)
 
   Case identity data frames as in
   [`withCaseData()`](https://x-biosignal.github.io/PhysioML/reference/withCaseData.md).
+  Leading or trailing whitespace in case, subject or participant IDs is
+  rejected.
 
 ## Value
 
